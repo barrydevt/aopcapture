@@ -55,7 +55,7 @@ shows. The installer needs several GB of free space while it runs.
 ### 2. Get the code and build it
 
 ```sh
-git clone https://github.com/<your-username>/aopcapture.git
+git clone https://github.com/barrydevt/aopcapture.git
 cd aopcapture
 npm install
 npm run build
