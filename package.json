@@ -1,0 +1,14 @@
+{
+  "name": "aopcapture",
+  "version": "1.0.0",
+  "description": "Audio Output Capture: record system or per-app audio on macOS to WAV with live meters",
+  "type": "module",
+  "bin": { "aopcapture": "bin/aopcapture.js" },
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "mkdir -p build && clang -fobjc-arc -O2 -mmacosx-version-min=14.2 -framework CoreAudio -framework AudioToolbox -framework Foundation -framework AppKit -sectcreate __TEXT __info_plist native/Info.plist native/tapcap.m -o build/tapcap",
+    "postinstall": "npm run build",
+    "test": "node --test --test-timeout=10000 test/"
+  },
+  "private": true
+}
